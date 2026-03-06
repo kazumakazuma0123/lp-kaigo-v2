@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ご家族の介護に新しい光を | 訪問・介護美容サービス</title>
+    <meta name="description" content="日々の介護に疲れを感じていませんか？「介護美容」という新しいアプローチで、ご高齢者の笑顔とご家族の心のゆとりを取り戻します。">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FF8A65', // Warm orange
+                        secondary: '#FFCCBC',
+                        accent: '#FF5722',
+                        dark: '#4E342E'
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans JP"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- React & ReactDOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <!-- Babel -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="bg-orange-50 text-gray-800 antialiased font-sans">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        const App = () => {
+            const [showSticky, setShowSticky] = useState(false);
+
+            useEffect(() => {
+                const handleScroll = () => {
+                    if (window.scrollY > 300) {
+                        setShowSticky(true);
+                    } else {
+                        setShowSticky(false);
+                    }
+                };
+                window.addEventListener('scroll', handleScroll);
+                return () => window.removeEventListener('scroll', handleScroll);
+            }, []);
+
+            return (
+                <div className="flex flex-col min-h-screen relative pb-24">
+                    {/* Header */}
+                    <header className="bg-white py-4 px-6 shadow-sm sticky top-0 z-40">
+                        <div className="max-w-4xl mx-auto flex justify-between items-center">
+                            <h1 className="text-xl font-bold text-primary flex items-center">
+                                <i className="fa-solid fa-leaf mr-2"></i> CareBeauty
+                            </h1>
+                            <button className="bg-primary text-white text-sm font-bold py-2 px-4 rounded-full shadow-md hover:bg-accent transition transform hover:scale-105">
+                                無料相談はこちら
+                            </button>
+                        </div>
+                    </header>
+
+                    {/* Hero Section */}
+                    <section className="relative w-full">
+                        <img src="images/hero.png" alt="介護美容のヒーロー画像" className="w-full h-[60vh] object-cover" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent flex flex-col justify-end p-6 pb-12">
+                            <div className="max-w-4xl mx-auto w-full">
+                                <span className="inline-block bg-white text-primary font-bold px-3 py-1 rounded-sm text-sm mb-3">ご家族に介護の疲れを感じている方へ</span>
+                                <h2 className="text-3xl md:text-5xl font-bold text-white leading-tight mb-4 text-shadow">
+                                    「お母さん、最近<br />めっきり笑わなくなったね…」
+                                </h2>
+                                <p className="text-white text-lg md:text-xl font-medium mb-6">
+                                    そんな気がかりを抱えていませんか？<br />「心のケア」までを叶え、再び輝く笑顔を取り戻すプロの訪問サービス。
+                                </p>
+                                <button className="w-full md:w-auto bg-primary text-white text-lg font-bold py-4 px-10 rounded-full shadow-lg hover:bg-accent transition transform hover:scale-105 flex justify-center items-center">
+                                    <i className="fa-regular fa-calendar-check mr-2"></i> まずは無料で相談してみる
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Problem (PASONA) */}
+                    <section className="py-16 px-6 bg-white">
+                        <div className="max-w-3xl mx-auto text-center">
+                            <h2 className="text-2xl md:text-3xl font-bold text-dark mb-10 border-b-2 border-primary pb-3 inline-block">
+                                こんな「もどかしさ」、抱えていませんか？
+                            </h2>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+                                <div className="bg-orange-50 p-6 rounded-xl shadow-sm border border-orange-100 relative">
+                                    <i className="fa-solid fa-cloud-rain absolute top-4 right-4 text-4xl text-gray-300 opacity-50"></i>
+                                    <p className="text-lg font-bold text-dark mb-2">毎日の「やること」だけで1日が終わる</p>
+                                    <p className="text-gray-600">「本当はもっとゆっくり話を聞いてあげたい。でも、食事の準備やお風呂の手伝いだけで、私の体力が持たない…」</p>
+                                </div>
+                                <div className="bg-orange-50 p-6 rounded-xl shadow-sm border border-orange-100 relative">
+                                    <i className="fa-solid fa-battery-quarter absolute top-4 right-4 text-4xl text-gray-300 opacity-50"></i>
+                                    <p className="text-lg font-bold text-dark mb-2">昔はおしゃれだったのに</p>
+                                    <p className="text-gray-600">「お出かけの時はいつも身綺麗にしていた母が、最近はずっとパジャマのまま。テレビをただぼんやり眺めている背中を見るのが辛いです」</p>
+                                </div>
+                                <div className="bg-orange-50 p-6 rounded-xl shadow-sm border border-orange-100 relative">
+                                    <i className="fa-solid fa-person-falling absolute top-4 right-4 text-4xl text-gray-300 opacity-50"></i>
+                                    <p className="text-lg font-bold text-dark mb-2">優しくできない自分が嫌になる</p>
+                                    <p className="text-gray-600">「『ちょっと待って！』と、ついイライラした声を出してしまう。その度に自己嫌悪で押しつぶされそうになる毎日です」</p>
+                                </div>
+                            </div>
+                            <p className="mt-10 text-xl font-bold text-dark leading-relaxed">
+                                そんな罪悪感や孤独感を一人で抱えながら、<br className="hidden md:block" />懸命に支え続けているご家族へ。
+                            </p>
+                        </div>
+                    </section>
+
+                    {/* Agitation & Solution (PASONA) */}
+                    <section className="py-16 px-6 bg-orange-100 relative overflow-hidden">
+                        <div className="absolute top-0 left-0 w-full h-full pattern-dots opacity-10"></div>
+                        <div className="max-w-5xl mx-auto relative z-10 flex flex-col lg:flex-row items-center gap-10">
+                            <div className="w-full lg:w-1/2">
+                                <img src="images/happy_senior_makeup.png" alt="メイクにご満悦な様子" className="w-full h-[400px] rounded-3xl shadow-xl object-cover" />
+                            </div>
+                            <div className="w-full lg:w-1/2 bg-white p-8 md:p-10 rounded-2xl shadow-xl lg:border-l-8 border-t-8 lg:border-t-0 border-primary">
+                                <h3 className="text-2xl font-bold text-primary mb-6">
+                                    「身体」を満たすだけでは、<br />本当の笑顔は戻らないかもしれません。
+                                </h3>
+                                <p className="text-gray-700 leading-loose mb-6 text-lg">
+                                    お風呂やご飯といった日常のケアは、生きていくために欠かせない「守りのケア」です。しかし、それだけでは心の底からの活気は戻ってきません。ご高齢の方も、女性として、あるいは一人の人として「綺麗でいたい」「大切にされたい」という根源的な想いを持っています。
+                                </p>
+                                <p className="text-dark font-bold text-xl text-center mb-8 bg-secondary py-3 rounded-lg">
+                                    それが、私たちが提供する「介護美容」です。
+                                </p>
+                                <ul className="space-y-4">
+                                    <li className="flex items-start">
+                                        <i className="fa-solid fa-check-circle text-primary mt-1 mr-3 text-xl"></i>
+                                        <div>
+                                            <strong className="block text-dark">高齢者特化型の美容技術</strong>
+                                            <span className="text-gray-600 text-sm">繊細な肌へのメイクやエステなど、プロの「ケアビューティスト」が優しく施術します。</span>
+                                        </div>
+                                    </li>
+                                    <li className="flex items-start">
+                                        <i className="fa-solid fa-check-circle text-primary mt-1 mr-3 text-xl"></i>
+                                        <div>
+                                            <strong className="block text-dark">精神的なQOLの劇的な向上</strong>
+                                            <span className="text-gray-600 text-sm">「綺麗になったね」の一言で、リハビリや食事への意欲が見違えるように変わります。</span>
+                                        </div>
+                                    </li>
+                                    <li className="flex items-start">
+                                        <i className="fa-solid fa-check-circle text-primary mt-1 mr-3 text-xl"></i>
+                                        <div>
+                                            <strong className="block text-dark">ご家族に「ゆとりの時間」を</strong>
+                                            <span className="text-gray-600 text-sm">私たちがケアをしている間、ご家族はゆっくり休んでいただけます。</span>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Narrowing / Testimonials (PASONA) */}
+                    <section className="py-16 px-6 bg-white">
+                        <div className="max-w-5xl mx-auto">
+                            <div className="relative rounded-3xl overflow-hidden shadow-2xl mb-16">
+                                <img src="images/family_peace_of_mind.png" alt="安心しきった親子の様子" className="w-full h-[350px] md:h-[450px] object-cover" />
+                                <div className="absolute inset-0 bg-gradient-to-r from-dark/90 to-transparent flex items-center p-8 md:p-16">
+                                    <div className="max-w-lg">
+                                        <h3 className="text-2xl md:text-4xl font-bold text-white mb-4 leading-tight">「お母さんが笑うと、<br />私も嬉しい」</h3>
+                                        <p className="text-white/90 md:text-lg leading-relaxed">もちろん、ご本人様に一番喜んでいただくことが私たちの目標です。しかしそれと同じくらい、懸命に介護を続けるご家族に「ご自身の人生を楽しむ心のゆとり」を取り戻していただくことも、ケアの一環だと考えています。</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h2 className="text-2xl md:text-3xl font-bold text-center text-dark mb-12">
+                                「もっと早く頼めばよかった」の声が届いています
+                            </h2>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                {/* Testimonial 1 */}
+                                <div className="bg-gray-50 p-8 rounded-2xl shadow-md relative">
+                                    <i className="fa-solid fa-quote-left absolute top-4 left-4 text-4xl text-gray-200"></i>
+                                    <div className="flex items-center mb-4 relative z-10">
+                                        <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold text-xl mr-4">娘</div>
+                                        <div>
+                                            <p className="font-bold text-dark">Aさん（50代・長女）</p>
+                                            <p className="text-xs text-gray-500">ご利用者：80代のお母様</p>
+                                        </div>
+                                    </div>
+                                    <p className="text-gray-700 italic relative z-10">「ずっとパジャマで過ごしていた母に、訪問でネイルとメイクをお願いしました。最初は『私はもういいわよ』と頑なだった母が、鏡を見た瞬間にぱぁっと顔を輝かせて『私、まだ綺麗ねぇ』って。その場にいた私も思わず泣いてしまいました。あの日から、母から私に話しかけてくれる回数が増えたんです。」</p>
+                                </div>
+                                {/* Testimonial 2 */}
+                                <div className="bg-gray-50 p-8 rounded-2xl shadow-md relative">
+                                    <i className="fa-solid fa-quote-left absolute top-4 left-4 text-4xl text-gray-200"></i>
+                                    <div className="flex items-center mb-4 relative z-10">
+                                        <div className="w-12 h-12 bg-accent rounded-full flex items-center justify-center text-white font-bold text-xl mr-4">夫</div>
+                                        <div>
+                                            <p className="font-bold text-dark">Tさん（70代・夫）</p>
+                                            <p className="text-xs text-gray-500">ご利用者：70代の奥様</p>
+                                        </div>
+                                    </div>
+                                    <p className="text-gray-700 italic relative z-10">「妻を一人で介護する生活が続き、正直、精神的に限界でした。そんな時、プロの方に月に1度だけエステなどを頼むようにしました。施術後、照れ臭そうに笑う妻の顔は昔のままで、なんだか結婚前の頃を思い出しましたね。不思議なもので、妻が綺麗にしてもらうと僕の心までフワッと軽くなるんです。」</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Expert Voice */}
+                    <section className="py-12 px-6 bg-gradient-to-br from-primary to-accent text-white">
+                        <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-8">
+                            <div className="md:w-1/3 text-center">
+                                <div className="w-32 h-32 bg-white rounded-full mx-auto mb-4 border-4 border-secondary flex items-center justify-center text-primary">
+                                    <i className="fa-solid fa-user-doctor text-5xl"></i>
+                                </div>
+                                <p className="font-bold">介護美容研究所<br />チーフインストラクター</p>
+                            </div>
+                            <div className="md:w-2/3">
+                                <h3 className="text-2xl font-bold mb-4">「美容には、心を動かす魔法があります」</h3>
+                                <p className="leading-relaxed">
+                                    病院のベッドから起き上がれなかった方が、口紅一つで車椅子に乗って庭に出たいと言い出す。そんな奇跡のような瞬間を何度も目の当たりにしてきました。<br /><br />
+                                    私たちは「ただ綺麗にする」だけではなく、その方が大切にしてきた人生の尊厳に寄り添います。どんな些細なご不安でも構いません。まずは今抱えているお疲れを、お気軽にご相談くださいね。
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Sticky Footer CTA */}
+                    <div className={`fixed bottom-0 left-0 w-full bg-white border-t-2 border-primary shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)] p-3 md:p-4 z-50 transition-transform duration-300 ${showSticky ? 'translate-y-0' : 'translate-y-full'}`}>
+                        <div className="max-w-4xl mx-auto flex flex-col md:flex-row justify-between items-center gap-3">
+                            <p className="text-dark font-bold text-sm md:text-base hidden sm:block">
+                                まずは「悩み」をお聞かせください。
+                            </p>
+                            <button className="w-full sm:w-auto bg-accent text-white font-bold py-3 md:py-4 px-8 rounded-full shadow-lg hover:bg-red-600 transition flex justify-center items-center text-lg animate-pulse">
+                                <i className="fa-solid fa-phone mr-2"></i> 無料相談に申し込む
+                            </button>
+                        </div>
+                    </div>
+
+                    {/* Normal Footer */}
+                    <footer className="bg-dark text-white py-10 px-6 mt-auto">
+                        <div className="max-w-4xl mx-auto text-center">
+                            <h2 className="text-xl font-bold mb-6">家族のゆとりと、確かな笑顔をお約束します。</h2>
+                            <button className="bg-primary text-white font-bold py-3 px-8 rounded-full shadow hover:bg-accent transition mb-8">
+                                無料パンフレットを受け取る
+                            </button>
+                            <div className="text-sm text-gray-400">
+                                <p>© 2026 CareBeauty. All Rights Reserved.</p>
+                                <div className="mt-4 space-x-4">
+                                    <a href="#" className="hover:text-white transition">運営者情報</a>
+                                    <a href="#" className="hover:text-white transition">プライバシーポリシー</a>
+                                </div>
+                            </div>
+                        </div>
+                    </footer>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,27 @@
+/* Custom CSS for LP */
+.pattern-dots {
+    background-image: radial-gradient(circle, #FF5722 2px, transparent 2px);
+    background-size: 20px 20px;
+}
+
+.text-shadow {
+    text-shadow: 0 4px 6px rgba(0, 0, 0, 0.4);
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Fix React FOUC (Flash of unstyled content) if necessary */
+#root:empty::before {
+    content: "読み込み中...";
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-size: 1.5rem;
+    color: #FF8A65;
+    font-family: sans-serif;
+    font-weight: bold;
+}
